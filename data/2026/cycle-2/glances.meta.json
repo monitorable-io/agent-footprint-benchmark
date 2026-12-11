@@ -7,7 +7,7 @@
   "ports": [
     61208
   ],
-  "reportsTo": "passive: the sink polls /api/4/all at Glances' refresh period",
+  "reportsTo": "passive: the sink polls /api/4/all every 3 s",
   "intervalSeconds": 3,
   "licence": "LGPL-3.0",
   "diskPaths": [
@@ -20,7 +20,7 @@
     "Glances ships no systemd unit; the harness adds a two-line one that runs `glances -w`.",
     "Runs as root (pipx install as root, the documented route); port 61208 is reachable from the sink only.",
     "Network bytes are counted by TCP port (61208); polled traffic is what this row sends.",
-    "The network figure is the harness's own poller fetching /api/4/all every 3 s (Glances' refresh period); each reply is about 137 KB, which is the 3.9 GB per 24 h. Scale it to your own polling interval.",
+    "The network figure is the harness's own poller fetching /api/4/all every 3 s; each reply is about 137 KB, which is the 3.9 GB per 24 h. Scale it to your own polling interval. The 3 s is the harness's choice: the command reference and man page of Glances 4.5.9 give 3 s as the default refresh time, and the program itself defaults to 2 s.",
     "Idle CPU: the published median (2.38 %) is a run on box-0 or box-6, which idle 1.3 to 1.5 times higher than the other boxes for every agent measured on them; this row's run on box-3 shows 1.83 % (see the method notes)."
   ],
   "sourceUrl": "https://github.com/nicolargo/glances#installation",

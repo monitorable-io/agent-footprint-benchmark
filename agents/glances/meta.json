@@ -7,7 +7,7 @@
   "ports": [
     61208
   ],
-  "reportsTo": "passive: the sink polls /api/4/all at Glances' refresh period",
+  "reportsTo": "passive: the sink polls /api/4/all every 3 s",
   "intervalSeconds": 3,
   "licence": "LGPL-3.0",
   "diskPaths": [
